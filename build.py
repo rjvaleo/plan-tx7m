@@ -5,7 +5,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 E = html.escape
 READ = 'November 22, 2026'
 
-NAV = [('index.html', 'The plan'), ('evidence.html', 'The evidence'), ('prototype.html', 'The prototype'), ('how.html', 'How I built it'), ('why.html', 'Why me')]
+NAV = [('index.html', 'The plan'), ('evidence.html', 'The evidence'), ('prototype.html', 'The prototype'), ('why.html', 'Why me')]
 
 def page(fn, title, desc, body, script=''):
     nav = ''.join('<a href="%s"%s>%s</a>' % (h, ' aria-current="page"' if h == fn else '', t) for h, t in NAV)
@@ -112,7 +112,7 @@ PHASES = '<div class="phases">' + phase('Weeks 1 to 2', 'Listen, rank, fix',
     'Leadership decides on FedRAMP with real numbers, and self-hosted customers pull a bill of materials without asking.') + '</div>'
 
 INDEX = ('<div class="w hero"><h1>Frictionless enterprise procurement, in twelve weeks.</h1>'
-  '<p class="lead">Deepgram&rsquo;s posting for Senior Product Manager, Enterprise asks for someone who can take that goal and derive a 12-week plan without asking what to do first. This is mine. I built it in one day from Deepgram&rsquo;s public pages, with AI agents doing the reading.</p>'
+  '<p class="lead">Deepgram&rsquo;s posting for Senior Product Manager, Enterprise asks for someone who can take that goal and derive a 12-week plan without asking what to do first. This is mine. I built it in one day from Deepgram&rsquo;s public pages.</p>'
   '<div class="bottom"><div><b>The bottom line</b><span>Deepgram already has more of the enterprise package than a buyer&rsquo;s security reviewer can see.</span></div>'
   '<div><b>So the order is</b><span>Show what exists. Then close the login and access gaps. Then start the slow federal work.</span></div>'
   '<div><b>Done means</b><span>A reviewer gets from first visit to approval without emailing anyone at Deepgram.</span></div></div>'
@@ -144,7 +144,7 @@ INDEX = ('<div class="w hero"><h1>Frictionless enterprise procurement, in twelve
   '<li><b>Share of document requests served without a person.</b><span>The trust center&rsquo;s job.</span></li>'
   '<li><b>Share of enterprise accounts on single sign-on with multi-factor login.</b><span>Adoption, not launch.</span></li>'
   '<li><b>Security questionnaires answered from the trust center alone.</b><span>Each one is hours a sales engineer gets back.</span></li></ul></div>'
-  '<div class="next"><a class="btn" href="prototype.html">See week 5 as a working page</a><a class="btn ghost" href="how.html">How I built this with AI</a></div></section>')
+  '<div class="next"><a class="btn" href="prototype.html">See week 5 as a working page</a></div></section>')
 
 BOARD_JS = ('<script>(function(){var b=document.getElementById("board"),bs=document.querySelectorAll(".seg button"),t=document.querySelectorAll(".tally");'
   'function set(v){b.dataset.view=v;bs.forEach(function(x){x.setAttribute("aria-pressed",x.dataset.view===v)});'
@@ -186,37 +186,11 @@ EVID = ('<div class="w hero"><h1>The evidence.</h1><p class="lead">Everything on
   '<li><b>Bills of materials are now asked for agency by agency.</b><span>The government-wide attestation rule was rescinded in January 2026, and the minimum contents were updated in July. ' + a('https://www.cisa.gov/resources-tools/resources/2026-minimum-elements-software-bill-materials-sbom', 'CISA') + ', ' + a('https://www.dwt.com/blogs/privacy--security-law-blog/2026/02/omb-changes-course-on-software-security', 'analysis') + '</span></li></ul></div></section>'
   '<section class="w"><div class="two"><div><h2>What is not on this page</h2></div><div><p>While reading, I found eight places where Deepgram&rsquo;s public pages disagree with each other, and a few details that look unannounced.</p>'
   '<p>Those are in a findings report I will send to Deepgram directly. A public page is the wrong place for them.</p>'
-  '<div class="next"><a class="btn" href="index.html">Back to the plan</a><a class="btn ghost" href="how.html">How the research was run</a></div></div></div></section>')
+  '<div class="next"><a class="btn" href="index.html">Back to the plan</a></div></div></div></section>')
 page('evidence.html', 'The evidence · Richard J. Valeo', 'Deepgram’s public enterprise readiness beside eight rivals, with sources.', EVID)
 
 # ---------------------------------------------------------------- how
 def step(who, cls, title, text): return '<div class="step"><span class="who %s">%s</span><b>%s</b><span>%s</span></div>' % (cls, who, title, text)
-HOW = ('<div class="w hero"><h1>How I built this.</h1><p class="lead">The posting says to expect a walk through a workflow I built, and where I drew the line between AI and my own judgment. Here is that walk, for this site.</p></div>'
-  '<section class="w"><h2>The workflow</h2><div class="flow">'
-  + step('Me', 'me', 'Pick the target', 'Deepgram&rsquo;s newest posting. I had it read in full before anything else was planned.')
-  + step('AI', 'ai', 'Read everything public', 'Two research agents: one on Deepgram, one on eight rivals. 410 documentation pages and 231 changelog entries, searched.')
-  + step('AI', 'ai', 'Check each finding', 'Every Deepgram claim was checked against the saved page text. Nine reported contradictions became eight.')
-  + step('Me', 'me', 'Make the calls', 'What the plan leads with, what it cuts, and what stays off a public page.')
-  + step('AI', 'ai', 'Build', 'The plan, the prototype and a private findings report, with me reviewing each.')
-  + '</div><p class="note" style="margin-top:16px">The lead agent was Claude. It ran the two research agents, did the checking and wrote the pages. One working day, ' + READ + '.</p></section>'
-  '<section class="w"><div class="two"><div><h2>The rules the agents worked under</h2><ul class="plain">'
-  '<li><b>Every claim carries its source.</b><span>A page address and where on the page. The page text is saved, so any claim can be checked again.</span></li>'
-  '<li><b>&ldquo;Not found&rdquo; is never rewritten as &ldquo;missing&rdquo;.</b><span>The agents had to say where they looked. Only a statement by Deepgram itself counts as confirmed absent.</span></li>'
-  '<li><b>Read only.</b><span>No account, no login, no form, no testing of any system.</span></li>'
-  '<li><b>Separate agents for Deepgram and for rivals.</b><span>So what one vendor says about another never stood in for that vendor&rsquo;s own page.</span></li></ul></div>'
-  '<div><h2>Where the AI was wrong or thin</h2><ul class="plain">'
-  '<li><b>One contradiction did not survive checking.</b><span>A change in the customer count between two announcements has an innocent explanation. It was dropped.</span></li>'
-  '<li><b>A third-party tutorial contradicted Deepgram&rsquo;s own docs.</b><span>The research agent flagged it as unreliable, and nothing from it was used.</span></li>'
-  '<li><b>Two directories credit Deepgram with certifications it does not claim.</b><span>Not used. Deepgram&rsquo;s own pages are the source for what Deepgram holds.</span></li>'
-  '<li><b>The rival rows are thinner than the Deepgram row.</b><span>They were not checked line by line, and the evidence page says so.</span></li></ul></div></div></section>'
-  '<section class="w"><div class="two"><div><h2>Where my judgment came in</h2><p class="lead">The agents can read 600 pages in an hour. They cannot decide what a hiring team should be shown.</p></div><ul class="plain">'
-  '<li><b>Read the company as its buyer would, before pitching anything.</b><span>A plan that opens with &ldquo;build a trust center&rdquo; is a guess. One that opens with &ldquo;buyers cannot see what you have&rdquo; is a finding.</span></li>'
-  '<li><b>Report what turned up.</b><span>If I find holes, I bring them up. The findings went into a report.</span></li>'
-  '<li><b>Keep that report off the public site.</b><span>Some of it looks unannounced. It goes to Deepgram directly.</span></li>'
-  '<li><b>Say what I cannot see.</b><span>The plan has a section on what would change it, because I have no view of the pipeline.</span></li>'
-  '<li><b>Stand behind the output.</b><span>I read every page of this site before sending it. If something here is wrong, that is mine, not the agent&rsquo;s.</span></li></ul></div>'
-  '<div class="next"><a class="btn" href="why.html">Why me</a><a class="btn ghost" href="index.html">Back to the plan</a></div></section>')
-page('how.html', 'How I built this · Richard J. Valeo', 'The AI workflow behind this plan, what was checked, and where judgment came in.', HOW)
 
 # ---------------------------------------------------------------- why me
 def row(ask, have): return '<tr><td><b>%s</b></td><td>%s</td></tr>' % (ask, have)
@@ -226,7 +200,7 @@ WHY = ('<div class="w hero"><h1>Why me.</h1><p class="lead">I have never held th
   + row('Understanding procurement psychology', 'I have been the blocked buyer. On that program any add-on needed a security review, and I had no admin rights. So I built the planning board myself, as a single file that runs offline on locked-down networks. ' + a('https://rjvaleo.github.io/case-pi-dashboard.html', 'Case study'))
   + row('Compliance experience', 'SOX change control twice, at a publicly traded retailer and at a bank. I set segregation-of-duties controls so nobody could both submit and approve a production change. The retailer&rsquo;s go-live landed on time.')
   + row('Front-end and UX sensibility', 'I started as a front-end developer and spent eight years as an agency producer shipping sites for American Express, Citi and Toyota. The prototype on this site is how I think a reviewer&rsquo;s afternoon should feel. ' + a('prototype.html', 'Prototype'))
-  + row('An AI-native working style', 'This site. Also four music products shipped with AI agents behind more than 9,000 automated tests, and a loop where local models work coding jobs against hidden tests. I check the agents&rsquo; numbers: a reported 682 tests turned out to be 384. ' + a('https://rjvaleo.github.io/how-i-work.html', 'How I work'))
+  + row('An AI-native working style', 'Four music products shipped behind more than 9,000 automated tests, and a loop where local models work coding jobs against hidden tests. ' + a('https://rjvaleo.github.io/how-i-work.html', 'How I work'))
   + row('Autonomy, with imperfect requirements', 'I run the release train for those ten vendor teams. Nobody asked for the planning board or the interviews with every lead before planning. Both are now how the program plans.')
   + row('Range across engineering, design and sales', 'Twenty years between developers, designers and clients: agency accounts, then delivery at A+E Networks, Meta and Eptura.')
   + '</tbody></table></div></section>'
